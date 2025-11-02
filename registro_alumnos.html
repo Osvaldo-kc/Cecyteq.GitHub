@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro Futurista de Alumnos</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <!-- Fuente futurista -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at top left, #05051a, #0a0a2a, #000);
+      color: #e0e0e0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Efecto de cuadrícula neón animada */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        to right,
+        rgba(0,255,255,0.05) 0px,
+        rgba(0,255,255,0.05) 2px,
+        transparent 2px,
+        transparent 40px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255,0,255,0.05) 0px,
+        rgba(255,0,255,0.05) 2px,
+        transparent 2px,
+        transparent 40px
+      );
+      animation: gridMove 30s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes gridMove {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-100px, -100px); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      margin-top: 80px;
+      background: rgba(10, 10, 30, 0.85);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(255, 0, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      max-width: 900px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00ffff;
+      text-shadow: 0 0 15px #00ffff, 0 0 30px #ff00ff;
+      margin-bottom: 40px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      animation: pulse 2.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { text-shadow: 0 0 15px #00ffff, 0 0 30px #ff00ff; }
+      100% { text-shadow: 0 0 25px #ff00ff, 0 0 50px #00ffff; }
+    }
+
+    label {
+      color: #b8e0ff;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    input {
+      background: rgba(0, 0, 20, 0.9);
+      border: 1px solid #00ffff;
+      color: #fff;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    input:focus {
+      border-color: #ff00ff;
+      box-shadow: 0 0 15px #ff00ff, 0 0 25px #00ffff inset;
+      outline: none;
+      transform: scale(1.03);
+    }
+
+    input.invalid {
+      border-color: #ff0000;
+      box-shadow: 0 0 15px #ff0000;
+    }
+
+    input.valid {
+      border-color: #00ff00;
+      box-shadow: 0 0 10px #00ff00;
+    }
+
+    .error-message {
+      color: #ff4444;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+      text-shadow: 0 0 5px #ff0000;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #00ffff, #ff00ff);
+      border: none;
+      color: #000;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.7);
+      transition: all 0.3s ease;
+      border-radius: 10px;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      box-shadow: 0 0 40px rgba(255, 0, 255, 0.8);
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      color: #00ffff;
+      font-size: 14px;
+      margin-top: 50px;
+      opacity: 0.85;
+      text-shadow: 0 0 8px #00ffff;
+      letter-spacing: 2px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🚀 REGISTRO FUTURISTA DE ALUMNOS 🧬</h2>
+    <form id="registroForm" action="guardar_alumno.php" method="POST" novalidate>
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label>Nombre</label>
+          <input type="text" id="nom_al" name="nom_al" class="form-control" maxlength="50" required>
+          <small class="error-message" id="error_nom_al"></small>
+        </div>
+        <div class="form-group col-md-4">
+          <label>Apellido Paterno</label>
+          <input type="text" id="ap_paterno" name="ap_paterno" class="form-control" maxlength="100" required>
+          <small class="error-message" id="error_ap_paterno"></small>
+        </div>
+        <div class="form-group col-md-4">
+          <label>Apellido Materno</label>
+          <input type="text" id="ap_materno" name="ap_materno" class="form-control" maxlength="100" required>
+          <small class="error-message" id="error_ap_materno"></small>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label>CURP</label>
+          <input type="text" id="curp" name="curp" class="form-control" maxlength="18" required>
+          <small class="error-message" id="error_curp"></small>
+        </div>
+        <div class="form-group col-md-4">
+          <label>Fecha de Nacimiento</label>
+          <input type="date" id="f_nac_al" name="f_nac_al" class="form-control" required>
+          <small class="error-message" id="error_f_nac_al"></small>
+        </div>
+        <div class="form-group col-md-4">
+          <label>Teléfono</label>
+          <input type="tel" id="n_tel_al" name="n_tel_al" class="form-control" placeholder="+52 1234567890" maxlength="14" required>
+          <small class="error-message" id="error_n_tel_al"></small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input type="email" id="e_mail" name="e_mail" class="form-control" maxlength="30" required>
+        <small class="error-message" id="error_e_mail"></small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label>Calle</label>
+          <input type="text" id="calle" name="calle" class="form-control" maxlength="50">
+          <small class="error-message" id="error_calle"></small>
+        </div>
+        <div class="form-group col-md-2">
+          <label>Número</label>
+          <input type="text" id="num" name="num" class="form-control" maxlength="5">
+          <small class="error-message" id="error_num"></small>
+        </div>
+        <div class="form-group col-md-3">
+          <label>Colonia</label>
+          <input type="text" id="colonia" name="colonia" class="form-control" maxlength="50">
+          <small class="error-message" id="error_colonia"></small>
+        </div>
+        <div class="form-group col-md-3">
+          <label>Municipio</label>
+          <input type="text" id="municipio" name="municipio" class="form-control" maxlength="50">
+          <small class="error-message" id="error_municipio"></small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Estado</label>
+        <input type="text" id="estado" name="estado" class="form-control" maxlength="50">
+        <small class="error-message" id="error_estado"></small>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">💾 Guardar Registro</button>
+    </form>
+  </div>
+
+  <footer>© 2025 SCHOOL LIN IN DES</footer>
+
+  <script>
+    // Estados de la República Mexicana
+    const estadosMexico = [
+      'AGUASCALIENTES', 'BAJA CALIFORNIA', 'BAJA CALIFORNIA SUR', 'CAMPECHE', 'CHIAPAS',
+      'CHIHUAHUA', 'CIUDAD DE MEXICO', 'COAHUILA', 'COLIMA', 'DURANGO', 'GUANAJUATO',
+      'GUERRERO', 'HIDALGO', 'JALISCO', 'MEXICO', 'MICHOACAN', 'MORELOS', 'NAYARIT',
+      'NUEVO LEON', 'OAXACA', 'PUEBLA', 'QUERETARO', 'QUINTANA ROO', 'SAN LUIS POTOSI',
+      'SINALOA', 'SONORA', 'TABASCO', 'TAMAULIPAS', 'TLAXCALA', 'VERACRUZ', 'YUCATAN', 'ZACATECAS'
+    ];
+
+    // Función para capitalizar primera letra y resto en minúsculas
+    function capitalizarPalabra(texto) {
+      return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
+    }
+
+    // Función para capitalizar cada palabra
+    function capitalizarPalabras(texto) {
+      return texto.split(' ').map(palabra => capitalizarPalabra(palabra)).join(' ');
+    }
+
+    // Validación de Nombre
+    document.getElementById('nom_al').addEventListener('input', function(e) {
+      let valor = e.target.value;
+      const regex = /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]*$/;
+      const errorMsg = document.getElementById('error_nom_al');
+
+      // Solo permitir letras
+      valor = valor.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ]/g, '');
+
+      if (valor.length > 0) {
+        // Capitalizar primera letra
+        valor = valor.charAt(0).toUpperCase() + valor.slice(1).toLowerCase();
+      }
+
+      e.target.value = valor;
+
+      if (valor && !regex.test(valor)) {
+        e.target.classList.add('invalid');
+        e.target.classList.remove('valid');
+        errorMsg.textContent = 'Primera letra mayúscula, solo letras';
+        errorMsg.style.display = 'block';
+      } else if (valor) {
+        e.target.classList.remove('invalid');
+        e.target.classList.add('valid');
+        errorMsg.style.display = 'none';
+      } else {
+        e.target.classList.remove('invalid', 'valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación de Apellidos (Paterno y Materno)
+    function validarApellido(inputId, errorId) {
+      document.getElementById(inputId).addEventListener('input', function(e) {
+        let valor = e.target.value;
+        const regex = /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]*$/;
+        const errorMsg = document.getElementById(errorId);
+
+        // Solo permitir letras
+        valor = valor.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ]/g, '');
+
+        if (valor.length > 0) {
+          // Capitalizar primera letra y resto en minúsculas
+          valor = valor.charAt(0).toUpperCase() + valor.slice(1).toLowerCase();
+        }
+
+        e.target.value = valor;
+
+        if (valor && !regex.test(valor)) {
+          e.target.classList.add('invalid');
+          e.target.classList.remove('valid');
+          errorMsg.textContent = 'Primera letra mayúscula, solo letras';
+          errorMsg.style.display = 'block';
+        } else if (valor) {
+          e.target.classList.remove('invalid');
+          e.target.classList.add('valid');
+          errorMsg.style.display = 'none';
+        } else {
+          e.target.classList.remove('invalid', 'valid');
+          errorMsg.style.display = 'none';
+        }
+      });
+    }
+
+    validarApellido('ap_paterno', 'error_ap_paterno');
+    validarApellido('ap_materno', 'error_ap_materno');
+
+    // Validación de CURP
+    document.getElementById('curp').addEventListener('input', function(e) {
+      let valor = e.target.value.toUpperCase().replace(/\s/g, '');
+      const errorMsg = document.getElementById('error_curp');
+
+      // Solo permitir alfanuméricos
+      valor = valor.replace(/[^A-Z0-9]/g, '');
+
+      // Limitar a 18 caracteres
+      if (valor.length > 18) {
+        valor = valor.substring(0, 18);
+      }
+
+      e.target.value = valor;
+
+      if (valor.length === 18) {
+        // Validar formato CURP
+        const curpRegex = /^[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d$/;
+        if (curpRegex.test(valor)) {
+          e.target.classList.remove('invalid');
+          e.target.classList.add('valid');
+          errorMsg.style.display = 'none';
+        } else {
+          e.target.classList.add('invalid');
+          e.target.classList.remove('valid');
+          errorMsg.textContent = 'Formato de CURP inválido';
+          errorMsg.style.display = 'block';
+        }
+      } else if (valor.length > 0) {
+        e.target.classList.add('invalid');
+        e.target.classList.remove('valid');
+        errorMsg.textContent = `Faltan ${18 - valor.length} caracteres`;
+        errorMsg.style.display = 'block';
+      } else {
+        e.target.classList.remove('invalid', 'valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación de CURP vs Fecha de Nacimiento
+    function validarCurpConFecha() {
+      const curp = document.getElementById('curp').value;
+      const fechaNac = document.getElementById('f_nac_al').value;
+      const errorMsg = document.getElementById('error_curp');
+
+      if (curp.length === 18 && fechaNac) {
+        const fecha = new Date(fechaNac);
+        const año = fecha.getFullYear().toString().slice(-2);
+        const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+        const dia = String(fecha.getDate()).padStart(2, '0');
+
+        const fechaCurp = curp.substring(4, 10);
+        const fechaEsperada = año + mes + dia;
+
+        if (fechaCurp !== fechaEsperada) {
+          document.getElementById('curp').classList.add('invalid');
+          document.getElementById('curp').classList.remove('valid');
+          errorMsg.textContent = 'La fecha en el CURP no coincide con la fecha de nacimiento';
+          errorMsg.style.display = 'block';
+          return false;
+        }
+      }
+      return true;
+    }
+
+    document.getElementById('curp').addEventListener('blur', validarCurpConFecha);
+    document.getElementById('f_nac_al').addEventListener('change', validarCurpConFecha);
+
+    // Validación de Fecha de Nacimiento
+    document.getElementById('f_nac_al').addEventListener('change', function(e) {
+      const fecha = new Date(e.target.value);
+      const hoy = new Date();
+      const errorMsg = document.getElementById('error_f_nac_al');
+
+      // Calcular edad
+      let edad = hoy.getFullYear() - fecha.getFullYear();
+      const mes = hoy.getMonth() - fecha.getMonth();
+      if (mes < 0 || (mes === 0 && hoy.getDate() < fecha.getDate())) {
+        edad--;
+      }
+
+      if (edad < 15) {
+        e.target.classList.add('invalid');
+        e.target.classList.remove('valid');
+        errorMsg.textContent = 'La edad debe ser de al menos 15 años';
+        errorMsg.style.display = 'block';
+      } else if (edad > 80) {
+        e.target.classList.add('invalid');
+        e.target.classList.remove('valid');
+        errorMsg.textContent = 'La edad no puede ser mayor a 80 años';
+        errorMsg.style.display = 'block';
+      } else {
+        e.target.classList.remove('invalid');
+        e.target.classList.add('valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación de Teléfono
+    document.getElementById('n_tel_al').addEventListener('input', function(e) {
+      let valor = e.target.value.replace(/\D/g, '');
+      const errorMsg = document.getElementById('error_n_tel_al');
+
+      // Limitar a 10 dígitos
+      if (valor.length > 10) {
+        valor = valor.substring(0, 10);
+      }
+
+      // Formato con código de país
+      if (valor.length > 0) {
+        e.target.value = '+52 ' + valor;
+      } else {
+        e.target.value = '';
+      }
+
+      if (valor.length === 10) {
+        e.target.classList.remove('invalid');
+        e.target.classList.add('valid');
+        errorMsg.style.display = 'none';
+      } else if (valor.length > 0) {
+        e.target.classList.add('invalid');
+        e.target.classList.remove('valid');
+        errorMsg.textContent = `Faltan ${10 - valor.length} dígitos`;
+        errorMsg.style.display = 'block';
+      } else {
+        e.target.classList.remove('invalid', 'valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación de Calle
+    document.getElementById('calle').addEventListener('input', function(e) {
+      let valor = e.target.value;
+      const errorMsg = document.getElementById('error_calle');
+
+      // Solo permitir letras y números
+      valor = valor.replace(/[^A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s]/g, '');
+      e.target.value = valor;
+
+      if (valor && /[^A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s]/.test(e.target.value)) {
+        e.target.classList.add('invalid');
+        errorMsg.textContent = 'Solo letras y números permitidos';
+        errorMsg.style.display = 'block';
+      } else if (valor) {
+        e.target.classList.remove('invalid');
+        e.target.classList.add('valid');
+        errorMsg.style.display = 'none';
+      } else {
+        e.target.classList.remove('invalid', 'valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación de Número
+    document.getElementById('num').addEventListener('input', function(e) {
+      let valor = e.target.value;
+      const errorMsg = document.getElementById('error_num');
+
+      // Solo permitir números
+      valor = valor.replace(/\D/g, '');
+      e.target.value = valor;
+
+      if (e.target.value !== valor) {
+        e.target.classList.add('invalid');
+        errorMsg.textContent = 'Solo números permitidos';
+        errorMsg.style.display = 'block';
+      } else if (valor) {
+        e.target.classList.remove('invalid');
+        e.target.classList.add('valid');
+        errorMsg.style.display = 'none';
+      } else {
+        e.target.classList.remove('invalid', 'valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación de Colonia
+    document.getElementById('colonia').addEventListener('input', function(e) {
+      let valor = e.target.value;
+      const errorMsg = document.getElementById('error_colonia');
+
+      // Solo permitir letras y números
+      valor = valor.replace(/[^A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s]/g, '');
+
+      if (valor.length > 0) {
+        // Capitalizar primera letra y resto en minúsculas
+        valor = valor.charAt(0).toUpperCase() + valor.slice(1).toLowerCase();
+      }
+
+      e.target.value = valor;
+
+      if (valor) {
+        e.target.classList.remove('invalid');
+        e.target.classList.add('valid');
+        errorMsg.style.display = 'none';
+      } else {
+        e.target.classList.remove('invalid', 'valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación de Municipio
+    document.getElementById('municipio').addEventListener('input', function(e) {
+      let valor = e.target.value;
+      const errorMsg = document.getElementById('error_municipio');
+
+      // Solo permitir letras
+      valor = valor.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g, '');
+      e.target.value = valor;
+
+      if (valor) {
+        e.target.classList.remove('invalid');
+        e.target.classList.add('valid');
+        errorMsg.style.display = 'none';
+      } else {
+        e.target.classList.remove('invalid', 'valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación de Estado
+    document.getElementById('estado').addEventListener('input', function(e) {
+      let valor = e.target.value;
+      const errorMsg = document.getElementById('error_estado');
+
+      // Solo permitir letras
+      valor = valor.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g, '').toUpperCase();
+      e.target.value = valor;
+
+      if (valor && !estadosMexico.includes(valor)) {
+        e.target.classList.add('invalid');
+        e.target.classList.remove('valid');
+        errorMsg.textContent = 'Estado no válido de México';
+        errorMsg.style.display = 'block';
+      } else if (valor) {
+        e.target.classList.remove('invalid');
+        e.target.classList.add('valid');
+        errorMsg.style.display = 'none';
+      } else {
+        e.target.classList.remove('invalid', 'valid');
+        errorMsg.style.display = 'none';
+      }
+    });
+
+    // Validación final del formulario
+    document.getElementById('registroForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Validar todos los campos requeridos
+      const nombre = document.getElementById('nom_al');
+      const apPaterno = document.getElementById('ap_paterno');
+      const apMaterno = document.getElementById('ap_materno');
+      const curp = document.getElementById('curp');
+      const fechaNac = document.getElementById('f_nac_al');
+      const telefono = document.getElementById('n_tel_al');
+      const email = document.getElementById('e_mail');
+
+      let valido = true;
+
+      // Validar nombre
+      if (!nombre.value || nombre.classList.contains('invalid')) {
+        valido = false;
+        nombre.classList.add('invalid');
+      }
+
+      // Validar apellidos
+      if (!apPaterno.value || apPaterno.classList.contains('invalid')) {
+        valido = false;
+        apPaterno.classList.add('invalid');
+      }
+
+      if (!apMaterno.value || apMaterno.classList.contains('invalid')) {
+        valido = false;
+        apMaterno.classList.add('invalid');
+      }
+
+      // Validar CURP
+      if (curp.value.length !== 18 || curp.classList.contains('invalid')) {
+        valido = false;
+        curp.classList.add('invalid');
+        document.getElementById('error_curp').textContent = 'CURP debe tener exactamente 18 caracteres';
+        document.getElementById('error_curp').style.display = 'block';
+      }
+
+      // Validar fecha
+      if (!fechaNac.value || fechaNac.classList.contains('invalid')) {
+        valido = false;
+        fechaNac.classList.add('invalid');
+      }
+
+      // Validar teléfono
+      const telefonoDigitos = telefono.value.replace(/\D/g, '');
+      if (telefonoDigitos.length !== 10) {
+        valido = false;
+        telefono.classList.add('invalid');
+        document.getElementById('error_n_tel_al').textContent = 'Teléfono debe tener 10 dígitos';
+        document.getElementById('error_n_tel_al').style.display = 'block';
+      }
+
+      // Validar email
+      if (!email.value || !email.validity.valid) {
+        valido = false;
+        email.classList.add('invalid');
+      }
+
+      // Validar correspondencia CURP con fecha
+      if (!validarCurpConFecha()) {
+        valido = false;
+      }
+
+      if (valido) {
+        // Guardar solo los dígitos del teléfono sin el código de país
+        const inputTelHidden = document.createElement('input');
+        inputTelHidden.type = 'hidden';
+        inputTelHidden.name = 'n_tel_al';
+        inputTelHidden.value = telefonoDigitos;
+        this.appendChild(inputTelHidden);
+        telefono.disabled = true;
+
+        this.submit();
+      } else {
+        alert('Por favor, corrige los errores en el formulario antes de enviar.');
+      }
+    });
+  </script>
+</body>
+</html>
